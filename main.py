@@ -7,7 +7,7 @@ def choose_level():
     """
     level = input(f"Choose a difficulty. Type 'easy' or 'hard': ").lower()
 
-    while level != 'easy' or level != 'hard':
+    while level not in ('easy', 'hard'):
         if level == 'easy' or level == 'hard':
             break
         level = input(f"The difficulty must be 'easy' or 'hard'. Please retry: ").lower()
@@ -24,7 +24,7 @@ def check_answer(user_number, number_to_guess, lives):
     """
     if user_number == number_to_guess:
         print("You guessed the number!")
-        return
+        return lives
     elif user_number > number_to_guess:
         print("Too high.")
         print("Guess again.")
